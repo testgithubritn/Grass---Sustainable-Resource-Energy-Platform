@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grass — Sustainable Waste Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="Style.css" rel="stylesheet"/>
+
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header>
+ <div class="hdr">
+  <button id="sb-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+  <div class="logo" onclick="gotoS('top')">🌿 Grass<em>.</em></div>
+
+  <!-- MAIN NAV WITH DROPDOWNS -->
+  <nav class="hdr-nav">
+
+   <!-- Industry Directory -->
+   <div class="nav-item">
+    <button class="nav-link"><i class="fas fa-industry"></i> Industry <i class="fas fa-chevron-down arr"></i></button>
+    <div class="nav-drop">
+     <div class="drop-header"><span>🏭 Industry Directory</span><small>Verified sugarcane industries</small></div>
+     <button class="drop-item highlight" onclick="openPanel('p-ind-reg')"><i class="fas fa-plus-circle"></i> Register Your Industry</button>
+     <div class="drop-divider"></div>
+     <button class="drop-item" onclick="gotoS('industry')"><i class="fas fa-search"></i> Browse All Industries</button>
+     <button class="drop-item" onclick="openPanel('p-sell')"><i class="fas fa-tags"></i> Sell Scrap to Industry</button>
+     <button class="drop-item" onclick="openPanel('p-contact-ind')"><i class="fas fa-envelope"></i> Contact an Industry</button>
+    </div>
+   </div>
+
+   <!-- Marketplace -->
+   <div class="nav-item">
+    <button class="nav-link"><i class="fas fa-store"></i> Marketplace <i class="fas fa-chevron-down arr"></i></button>
+    <div class="nav-drop">
+     <div class="drop-header"><span>🛒 Marketplace</span><small>Buy &amp; sell scrap products</small></div>
+     <button class="drop-item highlight" onclick="openPanel('p-mp-reg')"><i class="fas fa-plus-circle"></i> List a Product</button>
+     <div class="drop-divider"></div>
+     <button class="drop-item" onclick="gotoS('marketplace')"><i class="fas fa-eye"></i> Browse Marketplace</button>
+     <button class="drop-item" onclick="openPanel('p-buy-req')"><i class="fas fa-file-alt"></i> Post Buy Request</button>
+     <button class="drop-item" onclick="openPanel('p-price')"><i class="fas fa-rupee-sign"></i> Live Prices</button>
+    </div>
+   </div>
+
+   <!-- Featured Lands -->
+   <div class="nav-item">
+    <button class="nav-link"><i class="fas fa-map"></i> Lands <i class="fas fa-chevron-down arr"></i></button>
+    <div class="nav-drop">
+     <div class="drop-header"><span>🏞️ Featured Lands</span><small>Government-approved listings</small></div>
+     <button class="drop-item highlight" onclick="openPanel('p-land-reg')"><i class="fas fa-plus-circle"></i> Register Your Land</button>
+     <div class="drop-divider"></div>
+     <button class="drop-item" onclick="gotoS('lands')"><i class="fas fa-eye"></i> View All Lands</button>
+     <button class="drop-item" onclick="openPanel('p-land-verify')"><i class="fas fa-check-circle"></i> Verify Land Title</button>
+    </div>
+   </div>
+
+   <!-- Loan Features -->
+   <div class="nav-item">
+    <button class="nav-link"><i class="fas fa-hand-holding-usd"></i> Loans <i class="fas fa-chevron-down arr"></i></button>
+    <div class="nav-drop">
+     <div class="drop-header"><span>💰 Loan Features</span><small>Finance for farmers &amp; businesses</small></div>
+     <button class="drop-item highlight" onclick="openPanel('p-loan-apply')"><i class="fas fa-file-signature"></i> Apply for a Loan</button>
+     <div class="drop-divider"></div>
+     <button class="drop-item" onclick="gotoS('loans')"><i class="fas fa-eye"></i> View All Loans</button>
+     <button class="drop-item" onclick="openPanel('p-loan-check')"><i class="fas fa-search-dollar"></i> Check Eligibility</button>
+     <button class="drop-item" onclick="openPanel('p-loan-status')"><i class="fas fa-tasks"></i> Track Application</button>
+    </div>
+   </div>
+
+   <!-- Resources -->
+   <button class="nav-link" onclick="gotoS('resources')"><i class="fas fa-book-open"></i> Resources</button>
+   <button class="nav-link" onclick="gotoS('contact')"><i class="fas fa-envelope"></i> Contact</button>
+  </nav>
+
+  <div class="hdr-r">
+   <button class="ico-btn" onclick="doModal('🔔 Notifications','No new notifications. Log in to receive personalized alerts.','Close','')"><i class="fas fa-bell"></i></button>
+   <button class="ico-btn" onclick="openPanel('p-login')"><i class="fas fa-user-circle"></i></button>
+   <button class="btn-ln" onclick="openPanel('p-login')">Login</button>
+   <button class="btn-su" onclick="gotoS('signup-form')">Sign Up</button>
+  </div>
+ </div>
+</header>
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside id="sidebar">
+ <div class="sb-top">
+  <span>🌿 Grass Platform</span>
+  <small>Sustainable Waste Management</small>
+ </div>
+
+ <div class="sb-grp">Browse</div>
+ <button class="sbi" onclick="gotoS('industry');closeSB()"><i class="fas fa-industry si"></i> Industry Directory</button>
+ <button class="sbi" onclick="gotoS('marketplace');closeSB()"><i class="fas fa-store si"></i> Marketplace</button>
+ <button class="sbi" onclick="gotoS('lands');closeSB()"><i class="fas fa-map si"></i> Featured Lands</button>
+ <button class="sbi" onclick="gotoS('loans');closeSB()"><i class="fas fa-hand-holding-usd si"></i> Loan Features</button>
+ <button class="sbi" onclick="gotoS('resources');closeSB()"><i class="fas fa-book-open si"></i> Resource Centre</button>
+
+ <div class="sb-grp">Register / List</div>
+ <button class="sbi" onclick="openPanel('p-ind-reg');closeSB()"><i class="fas fa-industry si"></i> Register Industry</button>
+ <button class="sbi" onclick="openPanel('p-mp-reg');closeSB()"><i class="fas fa-store si"></i> List on Marketplace</button>
+ <button class="sbi" onclick="openPanel('p-land-reg');closeSB()"><i class="fas fa-map-marked-alt si"></i> Register Land</button>
+ <button class="sbi" onclick="openPanel('p-loan-apply');closeSB()"><i class="fas fa-file-signature si"></i> Apply for Loan</button>
+
+ <div class="sb-grp">Quick Actions</div>
+ <button class="sbi" id="sb-sell-t" onclick="toggleSub('sb-sell-s','sb-sell-t')"><i class="fas fa-tags si"></i> Sell Scrap <i class="fas fa-chevron-down arr"></i></button>
+ <div class="sb-sub" id="sb-sell-s">
+  <button class="ssbi" onclick="openPanel('p-sell');closeSB()"><i class="fas fa-plus-circle"></i> List New Scrap</button>
+  <button class="ssbi" onclick="openPanel('p-price');closeSB()"><i class="fas fa-rupee-sign"></i> Check Prices</button>
+ </div>
+ <button class="sbi" onclick="openPanel('p-buy-req');closeSB()"><i class="fas fa-shopping-cart si"></i> Post Buy Request</button>
+ <button class="sbi" onclick="openPanel('p-loan-check');closeSB()"><i class="fas fa-search-dollar si"></i> Loan Eligibility</button>
+ <button class="sbi" onclick="openPanel('p-support');closeSB()"><i class="fas fa-life-ring si"></i> Support</button>
+
+ <div class="sb-grp">Account</div>
+ <button class="sbi" onclick="openPanel('p-login');closeSB()"><i class="fas fa-sign-in-alt si"></i> Login</button>
+ <button class="sbi" onclick="gotoS('signup-form');closeSB()"><i class="fas fa-user-plus si"></i> Create Account</button>
+</aside>
+<div id="ovl" onclick="closeSB();closeAllPanels();document.getElementById('ovl').classList.remove('show');"></div>
+
+<!-- ════════════════════════════════════
+  PANELS — each opens as a slide-in panel
+════════════════════════════════════ -->
+
+<!-- LOGIN -->
+<div class="panel" id="p-login">
+ <div class="ph" style="background:linear-gradient(135deg,var(--PL),var(--PD));">
+  <i class="fas fa-sign-in-alt"></i><h2>Login to Grass</h2>
+  <button class="ph-close" onclick="closePanel('p-login')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Welcome Back! 👋</div>
+  <div class="pf-sub">Log in to manage your listings, loans and marketplace orders.</div>
+  <div id="lf-inner">
+   <div class="pfg"><label>Email Address *</label><input type="email" id="l-em" placeholder="you@example.com"/><div class="pf-err" id="le-em">Enter a valid email.</div></div>
+   <div class="pfg"><label>Password *</label><input type="password" id="l-pw" placeholder="Your password"/><div class="pf-err" id="le-pw">Password is required.</div></div>
+   <button class="pf-btn" onclick="submitLogin()"><i class="fas fa-sign-in-alt"></i> Login Now</button>
+   <div style="text-align:center;margin-top:14px;font-size:.84rem;color:var(--gray);">No account? <a href="#" onclick="closePanel('p-login');gotoS('signup-form');" style="color:var(--PL);font-weight:700;">Sign Up Free →</a></div>
+  </div>
+  <div class="data-card" id="lf-card">
+   <div class="dc-head">
+    <div class="dc-icon">🎉</div>
+    <div class="dc-head-txt"><h3>Login Successful!</h3><p>You're now logged into Grass Platform.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Email</label><span id="lf-show-em">—</span></div>
+     <div class="dc-field"><label>Status</label><span style="color:var(--green);">✅ Active</span></div>
+    </div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="closePanel('p-login')"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+     <button class="dc-btn secondary" onclick="resetPF('lf-inner','lf-card')"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- REGISTER INDUSTRY -->
+<div class="panel" id="p-ind-reg">
+ <div class="ph" style="background:linear-gradient(135deg,#10b981,#065f46);">
+  <i class="fas fa-industry"></i><h2>Register Your Industry</h2>
+  <button class="ph-close" onclick="closePanel('p-ind-reg')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">List Your Industry on Grass 🏭</div>
+  <div class="pf-sub">Register your sugarcane-based industry to receive verified scrap suppliers and grow your network.</div>
+  <div id="ind-f">
+   <div class="pfr">
+    <div class="pfg"><label>Industry Name *</label><input type="text" id="in-name" placeholder="Company / Industry name"/><div class="pf-err" id="ine-name">Name required.</div></div>
+    <div class="pfg"><label>Industry Type *</label><select id="in-type"><option value="">Select</option><option>Paper Mills</option><option>Biofuel Producer</option><option>Animal Feed</option><option>Compost Producer</option><option>Ethanol Distillery</option><option>Biogas Producer</option><option>Bioplastics</option><option>Charcoal Producer</option><option>Other</option></select><div class="pf-err" id="ine-type">Select type.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Owner Name *</label><input type="text" id="in-owner" placeholder="Full name"/><div class="pf-err" id="ine-owner">Owner name required.</div></div>
+    <div class="pfg"><label>Phone Number *</label><input type="tel" id="in-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="ine-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Email *</label><input type="email" id="in-email" placeholder="industry@email.com"/><div class="pf-err" id="ine-email">Valid email required.</div></div>
+    <div class="pfg"><label>Annual Scrap Requirement (tons)</label><input type="number" id="in-req" placeholder="e.g. 50000"/></div>
+   </div>
+   <div class="pfg"><label>Location *</label><input type="text" id="in-loc" placeholder="City, State"/><div class="pf-err" id="ine-loc">Location required.</div></div>
+   <div class="pfg"><label>About Your Industry</label><textarea id="in-desc" placeholder="Products made, certifications, website, established year..."></textarea></div>
+   <button class="pf-btn" onclick="submitIndReg()"><i class="fas fa-check-circle"></i> Register Industry</button>
+  </div>
+  <div class="data-card" id="ind-card">
+   <div class="dc-head">
+    <div class="dc-icon">🏭</div>
+    <div class="dc-head-txt"><h3>Industry Registered!</h3><p>Your listing is under review. Approved within 24 hrs.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Industry Name</label><span id="ind-c-name">—</span></div>
+     <div class="dc-field"><label>Type</label><span id="ind-c-type">—</span></div>
+     <div class="dc-field"><label>Owner</label><span id="ind-c-owner">—</span></div>
+     <div class="dc-field"><label>Phone</label><span id="ind-c-phone">—</span></div>
+     <div class="dc-field"><label>Email</label><span id="ind-c-email">—</span></div>
+     <div class="dc-field"><label>Location</label><span id="ind-c-loc">—</span></div>
+     <div class="dc-field full"><label>Scrap Requirement</label><span id="ind-c-req">—</span> tons/year</div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">✅ Submitted</span><span class="dc-badge">🔍 Under Review</span><span class="dc-badge">📧 Email Sent</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('ind-f','ind-card')"><i class="fas fa-plus"></i> Register Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-ind-reg')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- LIST ON MARKETPLACE -->
+<div class="panel" id="p-mp-reg">
+ <div class="ph" style="background:linear-gradient(135deg,var(--PL),var(--PD));">
+  <i class="fas fa-store"></i><h2>List a Product on Marketplace</h2>
+  <button class="ph-close" onclick="closePanel('p-mp-reg')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Create Your Marketplace Listing 🛒</div>
+  <div class="pf-sub">List your sugarcane scrap or processed product. Verified buyers will contact you directly.</div>
+  <div id="mp-f">
+   <div class="pfr">
+    <div class="pfg"><label>Your Name *</label><input type="text" id="mp-name" placeholder="Full name"/><div class="pf-err" id="mpe-name">Name required.</div></div>
+    <div class="pfg"><label>Phone Number *</label><input type="tel" id="mp-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="mpe-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Product Type *</label><select id="mp-type"><option value="">Select</option><option>Sugarcane Bagasse</option><option>Sugarcane Molasses</option><option>Sugarcane Pulp</option><option>Sugarcane Fiber</option><option>Sugarcane Charcoal</option><option>Fresh Sugarcane Juice</option><option>Sugarcane Syrup</option><option>Biofertilizer</option><option>Biogas</option><option>Other</option></select><div class="pf-err" id="mpe-type">Select type.</div></div>
+    <div class="pfg"><label>Quantity (tons/L/m³) *</label><input type="number" id="mp-qty" placeholder="e.g. 100"/><div class="pf-err" id="mpe-qty">Enter quantity.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Quality Grade</label><select id="mp-qual"><option>High</option><option>Medium</option><option>Low</option><option>Organic</option><option>Activated</option></select></div>
+    <div class="pfg"><label>Asking Price (₹/unit)</label><input type="number" id="mp-price" placeholder="e.g. 3500"/></div>
+   </div>
+   <div class="pfg"><label>Location *</label><input type="text" id="mp-loc" placeholder="City, State"/><div class="pf-err" id="mpe-loc">Location required.</div></div>
+   <div class="pfg"><label>Additional Details</label><textarea id="mp-desc" placeholder="Moisture content, certifications, availability date, delivery options..."></textarea></div>
+   <button class="pf-btn" onclick="submitMpReg()"><i class="fas fa-plus-circle"></i> Post Listing</button>
+  </div>
+  <div class="data-card" id="mp-card">
+   <div class="dc-head">
+    <div class="dc-icon">✅</div>
+    <div class="dc-head-txt"><h3>Listing Posted!</h3><p>Buyers will contact you within 24–48 hours.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Seller Name</label><span id="mp-c-name">—</span></div>
+     <div class="dc-field"><label>Phone</label><span id="mp-c-phone">—</span></div>
+     <div class="dc-field"><label>Product</label><span id="mp-c-type">—</span></div>
+     <div class="dc-field"><label>Quantity</label><span id="mp-c-qty">—</span></div>
+     <div class="dc-field"><label>Quality</label><span id="mp-c-qual">—</span></div>
+     <div class="dc-field"><label>Price</label><span id="mp-c-price">—</span></div>
+     <div class="dc-field full"><label>Location</label><span id="mp-c-loc">—</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">🟢 Live</span><span class="dc-badge">📨 Notified 50+ Buyers</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('mp-f','mp-card')"><i class="fas fa-plus"></i> Post Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-mp-reg')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- REGISTER LAND -->
+<div class="panel" id="p-land-reg">
+ <div class="ph" style="background:linear-gradient(135deg,#059669,#065f46);">
+  <i class="fas fa-map-marked-alt"></i><h2>Register Your Land</h2>
+  <button class="ph-close" onclick="closePanel('p-land-reg')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">List Your Land on Grass 🏞️</div>
+  <div class="pf-sub">Register government-approved land for agricultural, residential, or commercial use.</div>
+  <div id="land-f">
+   <div class="pfr">
+    <div class="pfg"><label>Owner Name *</label><input type="text" id="ld-name" placeholder="Full name as per records"/><div class="pf-err" id="lde-name">Owner name required.</div></div>
+    <div class="pfg"><label>Phone Number *</label><input type="tel" id="ld-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="lde-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Survey / Khasra No. *</label><input type="text" id="ld-survey" placeholder="e.g. 123/45"/><div class="pf-err" id="lde-survey">Survey number required.</div></div>
+    <div class="pfg"><label>Land Size (Acres) *</label><input type="number" id="ld-size" placeholder="e.g. 25"/><div class="pf-err" id="lde-size">Enter land size.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Land Type *</label><select id="ld-type"><option value="">Select</option><option>Agricultural</option><option>Residential</option><option>Commercial</option><option>Industrial</option></select><div class="pf-err" id="lde-type">Select land type.</div></div>
+    <div class="pfg"><label>Asking Price (₹)</label><input type="number" id="ld-price" placeholder="Total asking price"/></div>
+   </div>
+   <div class="pfg"><label>Location *</label><input type="text" id="ld-loc" placeholder="Village, Mandal, District, State"/><div class="pf-err" id="lde-loc">Location required.</div></div>
+   <div class="pfg"><label>Land Description</label><textarea id="ld-desc" placeholder="Soil type, water source, road access, current use, nearby facilities..."></textarea></div>
+   <div class="pfr">
+    <div class="pfg"><label>Patta / Title Doc</label><input type="file" id="ld-doc1" accept=".pdf,.jpg,.png"/></div>
+    <div class="pfg"><label>Land Photo</label><input type="file" id="ld-doc2" accept=".jpg,.png"/></div>
+   </div>
+   <button class="pf-btn" onclick="submitLandReg()"><i class="fas fa-map-marker-alt"></i> Register Land</button>
+  </div>
+  <div class="data-card" id="land-card">
+   <div class="dc-head">
+    <div class="dc-icon">🏞️</div>
+    <div class="dc-head-txt"><h3>Land Registered!</h3><p>Under verification — approved within 2–3 business days.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Owner</label><span id="ld-c-name">—</span></div>
+     <div class="dc-field"><label>Survey No.</label><span id="ld-c-survey">—</span></div>
+     <div class="dc-field"><label>Land Type</label><span id="ld-c-type">—</span></div>
+     <div class="dc-field"><label>Size</label><span id="ld-c-size">—</span> acres</div>
+     <div class="dc-field"><label>Asking Price</label><span id="ld-c-price">—</span></div>
+     <div class="dc-field full"><label>Location</label><span id="ld-c-loc">—</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">📋 Submitted</span><span class="dc-badge">🔍 Verification Pending</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('land-f','land-card')"><i class="fas fa-plus"></i> Register Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-land-reg')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- LOAN APPLY -->
+<div class="panel" id="p-loan-apply">
+ <div class="ph" style="background:linear-gradient(135deg,#d97706,#92400e);">
+  <i class="fas fa-file-signature"></i><h2>Apply for a Loan</h2>
+  <button class="ph-close" onclick="closePanel('p-loan-apply')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Loan Application Form 💰</div>
+  <div class="pf-sub">Our loan officers will contact you within 24 hours to process your application.</div>
+  <div id="ln-f">
+   <div class="pfr">
+    <div class="pfg"><label>Full Name *</label><input type="text" id="ln-name" placeholder="Your full name"/><div class="pf-err" id="lne-name">Name required.</div></div>
+    <div class="pfg"><label>Phone Number *</label><input type="tel" id="ln-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="lne-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Email *</label><input type="email" id="ln-email" placeholder="you@example.com"/><div class="pf-err" id="lne-email">Valid email required.</div></div>
+    <div class="pfg"><label>Loan Type *</label><select id="ln-type"><option value="">Select</option><option>Agricultural Loan</option><option>Equipment Financing</option><option>Business Expansion</option><option>Home Loan</option><option>Tractor Loan</option><option>Green Energy Loan</option><option>Irrigation Loan</option><option>Organic Farming Loan</option><option>Crop Insurance Loan</option></select><div class="pf-err" id="lne-type">Select loan type.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Loan Amount (₹) *</label><input type="number" id="ln-amount" placeholder="e.g. 500000"/><div class="pf-err" id="lne-amount">Enter amount.</div></div>
+    <div class="pfg"><label>Annual Income (₹)</label><input type="number" id="ln-income" placeholder="e.g. 300000"/></div>
+   </div>
+   <div class="pfg"><label>Address *</label><input type="text" id="ln-addr" placeholder="Village, District, State"/><div class="pf-err" id="lne-addr">Address required.</div></div>
+   <div class="pfg"><label>Purpose of Loan</label><textarea id="ln-purpose" placeholder="How will you use the loan amount?"></textarea></div>
+   <button class="pf-btn" onclick="submitLoanApply()"><i class="fas fa-paper-plane"></i> Submit Application</button>
+  </div>
+  <div class="data-card" id="ln-card">
+   <div class="dc-head">
+    <div class="dc-icon">💰</div>
+    <div class="dc-head-txt"><h3>Application Submitted!</h3><p>Loan officer will call you within 24 hours.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Applicant</label><span id="ln-c-name">—</span></div>
+     <div class="dc-field"><label>Phone</label><span id="ln-c-phone">—</span></div>
+     <div class="dc-field"><label>Loan Type</label><span id="ln-c-type">—</span></div>
+     <div class="dc-field"><label>Amount</label><span id="ln-c-amount">—</span></div>
+     <div class="dc-field full"><label>Address</label><span id="ln-c-addr">—</span></div>
+     <div class="dc-field full"><label>Reference ID</label><span id="ln-c-ref" style="color:var(--PL);font-weight:700;">—</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">📋 Received</span><span class="dc-badge">⏳ Processing</span><span class="dc-badge">📞 Call Expected 24hrs</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('ln-f','ln-card')"><i class="fas fa-plus"></i> Apply for Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-loan-apply')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- SELL SCRAP -->
+<div class="panel" id="p-sell">
+ <div class="ph" style="background:linear-gradient(135deg,var(--red),#991b1b);">
+  <i class="fas fa-tags"></i><h2>List Your Scrap for Sale</h2>
+  <button class="ph-close" onclick="closePanel('p-sell')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Create Scrap Listing 📦</div>
+  <div class="pf-sub">Post your scrap and verified buyers will reach out directly within 24–48 hours.</div>
+  <div id="sell-f">
+   <div class="pfr">
+    <div class="pfg"><label>Your Name *</label><input type="text" id="sl-name" placeholder="Full name"/><div class="pf-err" id="sle-name">Name required.</div></div>
+    <div class="pfg"><label>Phone *</label><input type="tel" id="sl-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="sle-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Scrap Type *</label><select id="sl-type"><option value="">Select</option><option>Sugarcane Bagasse</option><option>Molasses</option><option>Pulp</option><option>Fiber</option><option>Charcoal</option><option>Juice</option><option>Other</option></select><div class="pf-err" id="sle-type">Select scrap type.</div></div>
+    <div class="pfg"><label>Quantity (tons) *</label><input type="number" id="sl-qty" placeholder="e.g. 50"/><div class="pf-err" id="sle-qty">Enter quantity.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Quality</label><select id="sl-qual"><option>High</option><option>Medium</option><option>Low</option><option>Organic</option></select></div>
+    <div class="pfg"><label>Asking Price (₹/ton)</label><input type="number" id="sl-price" placeholder="e.g. 3500"/></div>
+   </div>
+   <div class="pfg"><label>Location *</label><input type="text" id="sl-loc" placeholder="City, State"/><div class="pf-err" id="sle-loc">Location required.</div></div>
+   <div class="pfg"><label>Additional Notes</label><textarea id="sl-notes" placeholder="Moisture content, storage conditions, availability date..."></textarea></div>
+   <button class="pf-btn" onclick="submitSell()"><i class="fas fa-check-circle"></i> Post Listing</button>
+  </div>
+  <div class="data-card" id="sell-card">
+   <div class="dc-head">
+    <div class="dc-icon">✅</div>
+    <div class="dc-head-txt"><h3>Scrap Listed!</h3><p>Buyers will contact you within 24–48 hours.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Seller</label><span id="sl-c-name">—</span></div>
+     <div class="dc-field"><label>Phone</label><span id="sl-c-phone">—</span></div>
+     <div class="dc-field"><label>Product</label><span id="sl-c-type">—</span></div>
+     <div class="dc-field"><label>Quantity</label><span id="sl-c-qty">—</span> tons</div>
+     <div class="dc-field"><label>Quality</label><span id="sl-c-qual">—</span></div>
+     <div class="dc-field"><label>Price</label><span id="sl-c-price">—</span></div>
+     <div class="dc-field full"><label>Location</label><span id="sl-c-loc">—</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">🟢 Live</span><span class="dc-badge">📨 Buyers Notified</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('sell-f','sell-card')"><i class="fas fa-plus"></i> List Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-sell')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- BUY REQUEST -->
+<div class="panel" id="p-buy-req">
+ <div class="ph" style="background:linear-gradient(135deg,var(--blue),#1e40af);">
+  <i class="fas fa-shopping-cart"></i><h2>Post a Buy Request</h2>
+  <button class="ph-close" onclick="closePanel('p-buy-req')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">What Are You Looking to Buy? 🛒</div>
+  <div class="pf-sub">Post your requirement and matching suppliers will reach out to you directly.</div>
+  <div id="buy-f">
+   <div class="pfr">
+    <div class="pfg"><label>Company / Name *</label><input type="text" id="by-name" placeholder="Company or full name"/><div class="pf-err" id="bye-name">Name required.</div></div>
+    <div class="pfg"><label>Phone *</label><input type="tel" id="by-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="bye-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Product *</label><select id="by-prod"><option value="">Select</option><option>Sugarcane Bagasse</option><option>Molasses</option><option>Pulp</option><option>Fiber</option><option>Charcoal</option><option>Juice</option><option>Biofertilizer</option><option>Biogas</option><option>Other</option></select><div class="pf-err" id="bye-prod">Select product.</div></div>
+    <div class="pfg"><label>Quantity (tons) *</label><input type="number" id="by-qty" placeholder="e.g. 200"/><div class="pf-err" id="bye-qty">Enter quantity.</div></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Budget (₹/ton)</label><input type="number" id="by-budget" placeholder="e.g. 3000"/></div>
+    <div class="pfg"><label>Delivery Location</label><input type="text" id="by-dest" placeholder="City, State"/></div>
+   </div>
+   <div class="pfg"><label>Additional Requirements</label><textarea id="by-notes" placeholder="Quality specs, delivery timeline, certifications needed..."></textarea></div>
+   <button class="pf-btn" onclick="submitBuyReq()"><i class="fas fa-paper-plane"></i> Submit Buy Request</button>
+  </div>
+  <div class="data-card" id="buy-card">
+   <div class="dc-head">
+    <div class="dc-icon">📨</div>
+    <div class="dc-head-txt"><h3>Buy Request Submitted!</h3><p>Matching suppliers will contact you within 24 hours.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Buyer</label><span id="by-c-name">—</span></div>
+     <div class="dc-field"><label>Phone</label><span id="by-c-phone">—</span></div>
+     <div class="dc-field"><label>Product</label><span id="by-c-prod">—</span></div>
+     <div class="dc-field"><label>Quantity</label><span id="by-c-qty">—</span> tons</div>
+     <div class="dc-field"><label>Budget</label><span id="by-c-budget">—</span></div>
+     <div class="dc-field"><label>Delivery</label><span id="by-c-dest">—</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">✅ Posted</span><span class="dc-badge">🔍 Matching Suppliers</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('buy-f','buy-card')"><i class="fas fa-plus"></i> Post Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-buy-req')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- LIVE PRICES -->
+<div class="panel" id="p-price">
+ <div class="ph" style="background:linear-gradient(135deg,#84cc16,#3f6212);">
+  <i class="fas fa-rupee-sign"></i><h2>Live Market Prices</h2>
+  <button class="ph-close" onclick="closePanel('p-price')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Today's Scrap Rates 📊</div>
+  <div class="pf-sub">Current market rates for sugarcane scrap — updated daily at 8:00 AM IST.</div>
+  <div style="display:grid;gap:11px;max-width:560px;">
+   <div style="background:#f0fdf4;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #10b981;">
+    <div><strong style="color:#065f46;">Sugarcane Bagasse</strong><div style="font-size:.78rem;color:var(--gray);">High Quality · Vijayawada</div></div>
+    <div style="text-align:right;"><strong style="font-size:1.05rem;color:var(--P);">₹3,200–3,800</strong><div style="font-size:.72rem;color:var(--green);">↑ +₹120 today</div></div>
+   </div>
+   <div style="background:#eff6ff;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #3b82f6;">
+    <div><strong style="color:#1e40af;">Sugarcane Molasses</strong><div style="font-size:.78rem;color:var(--gray);">85° Brix · Hyderabad</div></div>
+    <div style="text-align:right;"><strong style="font-size:1.05rem;color:var(--P);">₹1,900–2,400</strong><div style="font-size:.72rem;color:var(--red);">↓ -₹50 today</div></div>
+   </div>
+   <div style="background:#fffbeb;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #f59e0b;">
+    <div><strong style="color:#92400e;">Sugarcane Pulp</strong><div style="font-size:.78rem;color:var(--gray);">45%+ Fibre · Visakhapatnam</div></div>
+    <div style="text-align:right;"><strong style="font-size:1.05rem;color:var(--P);">₹2,600–3,000</strong><div style="font-size:.72rem;color:var(--green);">↑ +₹80 today</div></div>
+   </div>
+   <div style="background:#f5f3ff;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #8b5cf6;">
+    <div><strong style="color:#4c1d95;">Sugarcane Fiber</strong><div style="font-size:.78rem;color:var(--gray);">92% Purity · Warangal</div></div>
+    <div style="text-align:right;"><strong style="font-size:1.05rem;color:var(--P);">₹3,800–4,500</strong><div style="font-size:.72rem;color:var(--green);">↑ +₹200 today</div></div>
+   </div>
+   <div style="background:#fff1f2;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #dc2626;">
+    <div><strong style="color:#7f1d1d;">Activated Charcoal</strong><div style="font-size:.78rem;color:var(--gray);">Industrial Grade · Khammam</div></div>
+    <div style="text-align:right;"><strong style="font-size:1.05rem;color:var(--P);">₹9,500–11,000</strong><div style="font-size:.72rem;color:var(--gray);">— Stable</div></div>
+   </div>
+   <div style="background:#f0fdfa;border-radius:12px;padding:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #14b8a6;">
+    <div><strong style="color:#115e59;">Biofertilizer</strong><div style="font-size:.78rem;color:var(--gray);">NPK 4:2:3 · Hyderabad</div></div>
+    <div style="text-align:right;"><strong style="font-size:1.05rem;color:var(--P);">₹6,500–7,200</strong><div style="font-size:.72rem;color:var(--green);">↑ +₹300 today</div></div>
+   </div>
+  </div>
+  <div style="text-align:center;margin-top:16px;font-size:.76rem;color:var(--gray);">Prices updated daily at 8:00 AM IST</div>
+  <div style="margin-top:20px;"><button class="pf-btn" onclick="openPanel('p-sell')"><i class="fas fa-tags"></i> List Your Scrap at These Rates</button></div>
+ </div>
+</div>
+
+<!-- LOAN ELIGIBILITY -->
+<div class="panel" id="p-loan-check">
+ <div class="ph" style="background:linear-gradient(135deg,#14b8a6,#0d9488);">
+  <i class="fas fa-search-dollar"></i><h2>Check Loan Eligibility</h2>
+  <button class="ph-close" onclick="closePanel('p-loan-check')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Quick Eligibility Checker ✅</div>
+  <div class="pf-sub">Answer a few questions to find out which loans you qualify for instantly.</div>
+  <div id="elig-f">
+   <div class="pfr">
+    <div class="pfg"><label>Occupation</label><select id="eg-occ"><option>Farmer</option><option>Farm Labour</option><option>Agricultural Business</option><option>Equipment Dealer</option><option>Other</option></select></div>
+    <div class="pfg"><label>Years of Experience</label><select id="eg-exp"><option>Less than 1 year</option><option>1–2 years</option><option>2–5 years</option><option>5–10 years</option><option>10+ years</option></select></div>
+   </div>
+   <div class="pfr">
+    <div class="pfg"><label>Annual Income (₹)</label><input type="number" id="eg-income" placeholder="e.g. 250000"/></div>
+    <div class="pfg"><label>Amount Needed (₹) *</label><input type="number" id="eg-amount" placeholder="e.g. 500000"/><div class="pf-err" id="ege-amount">Enter amount needed.</div></div>
+   </div>
+   <div class="pfg"><label>Do you own land?</label><select id="eg-land"><option>Yes</option><option>No</option><option>Leased</option></select></div>
+   <button class="pf-btn" onclick="checkElig()"><i class="fas fa-search"></i> Check Eligibility</button>
+  </div>
+  <div class="data-card" id="elig-card">
+   <div class="dc-head">
+    <div class="dc-icon">🎯</div>
+    <div class="dc-head-txt"><h3>You're Eligible!</h3><p>Based on your profile, you qualify for the following loans.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Occupation</label><span id="eg-c-occ">—</span></div>
+     <div class="dc-field"><label>Experience</label><span id="eg-c-exp">—</span></div>
+     <div class="dc-field"><label>Income</label><span id="eg-c-income">—</span></div>
+     <div class="dc-field"><label>Amount Needed</label><span id="eg-c-amount">—</span></div>
+    </div>
+    <div style="background:var(--PG);border-radius:10px;padding:14px;margin-bottom:14px;">
+     <div style="font-size:.78rem;font-weight:700;color:var(--PM);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">Eligible Loan Products</div>
+     <div id="eg-c-loans" style="font-size:.86rem;color:var(--PD);font-weight:600;line-height:1.8;">—</div>
+    </div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="closePanel('p-loan-check');openPanel('p-loan-apply')"><i class="fas fa-file-signature"></i> Apply Now</button>
+     <button class="dc-btn secondary" onclick="resetPF('elig-f','elig-card')"><i class="fas fa-redo"></i> Check Again</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- LOAN STATUS -->
+<div class="panel" id="p-loan-status">
+ <div class="ph" style="background:linear-gradient(135deg,var(--PM),var(--PD));">
+  <i class="fas fa-tasks"></i><h2>Track Loan Application</h2>
+  <button class="ph-close" onclick="closePanel('p-loan-status')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Application Status Tracker 📊</div>
+  <div class="pf-sub">Enter your reference number or registered mobile to track your application.</div>
+  <div id="stat-f">
+   <div class="pfg"><label>Reference No. / Mobile *</label><input type="text" id="st-ref" placeholder="e.g. GRS-LN-2024-001 or 9876543210"/><div class="pf-err" id="ste-ref">Enter reference or mobile.</div></div>
+   <button class="pf-btn" onclick="checkStatus()"><i class="fas fa-search"></i> Track Application</button>
+  </div>
+  <div class="data-card" id="stat-card">
+   <div class="dc-head">
+    <div class="dc-icon">📋</div>
+    <div class="dc-head-txt"><h3>Application Found!</h3><p>Reference: <span id="st-c-ref">—</span></p></div>
+   </div>
+   <div class="dc-body">
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+     <div style="display:flex;align-items:center;gap:10px;padding:12px;background:#d1fae5;border-radius:10px;"><span style="font-size:1.2rem;">✅</span><div><div style="font-size:.78rem;font-weight:700;color:#065f46;">Step 1: Application Received</div><div style="font-size:.76rem;color:#065f46;">Completed</div></div></div>
+     <div style="display:flex;align-items:center;gap:10px;padding:12px;background:#fef9c3;border-radius:10px;"><span style="font-size:1.2rem;">⏳</span><div><div style="font-size:.78rem;font-weight:700;color:#854d0e;">Step 2: Document Verification</div><div style="font-size:.76rem;color:#854d0e;">In Progress — Expected 1 day</div></div></div>
+     <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--PG);border-radius:10px;"><span style="font-size:1.2rem;">🔵</span><div><div style="font-size:.78rem;font-weight:700;color:var(--PD);">Step 3: Loan Sanction</div><div style="font-size:.76rem;color:var(--gray);">Pending</div></div></div>
+     <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--grayL);border-radius:10px;"><span style="font-size:1.2rem;">🏦</span><div><div style="font-size:.78rem;font-weight:700;color:var(--gray);">Step 4: Disbursement</div><div style="font-size:.76rem;color:var(--gray);">Pending</div></div></div>
+    </div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="doModal('📞 Contact Loan Officer','For any queries on your application, call our loan helpdesk: +91 40 1234 5678 · Available Mon–Fri 9am–6pm IST.','OK','')"><i class="fas fa-phone"></i> Contact Officer</button>
+     <button class="dc-btn secondary" onclick="resetPF('stat-f','stat-card')"><i class="fas fa-search"></i> Track Another</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- LAND VERIFY -->
+<div class="panel" id="p-land-verify">
+ <div class="ph" style="background:linear-gradient(135deg,#059669,#065f46);">
+  <i class="fas fa-check-circle"></i><h2>Verify Land Title</h2>
+  <button class="ph-close" onclick="closePanel('p-land-verify')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Land Title Verification 🔍</div>
+  <div class="pf-sub">Submit your survey number for verification by our empanelled legal team.</div>
+  <div id="vfy-f">
+   <div class="pfr">
+    <div class="pfg"><label>Survey / Khasra No. *</label><input type="text" id="vf-sur" placeholder="e.g. 123/45"/><div class="pf-err" id="vfe-sur">Survey number required.</div></div>
+    <div class="pfg"><label>District *</label><input type="text" id="vf-dist" placeholder="e.g. Warangal"/><div class="pf-err" id="vfe-dist">District required.</div></div>
+   </div>
+   <div class="pfg"><label>State</label><select id="vf-state"><option>Telangana</option><option>Andhra Pradesh</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Gujarat</option></select></div>
+   <div class="pfg"><label>Upload Patta Document</label><input type="file" id="vf-doc" accept=".pdf,.jpg,.png"/></div>
+   <button class="pf-btn" onclick="submitVerify()"><i class="fas fa-search"></i> Submit for Verification</button>
+  </div>
+  <div class="data-card" id="vfy-card">
+   <div class="dc-head">
+    <div class="dc-icon">🔍</div>
+    <div class="dc-head-txt"><h3>Verification Initiated!</h3><p>Result within 2–3 business days.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Survey No.</label><span id="vf-c-sur">—</span></div>
+     <div class="dc-field"><label>District</label><span id="vf-c-dist">—</span></div>
+     <div class="dc-field"><label>State</label><span id="vf-c-state">—</span></div>
+     <div class="dc-field"><label>Status</label><span style="color:var(--orange);font-weight:700;">🔄 Pending</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">📋 Submitted</span><span class="dc-badge">⏳ 2–3 Days</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('vfy-f','vfy-card')"><i class="fas fa-plus"></i> Submit Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-land-verify')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- CONTACT INDUSTRY -->
+<div class="panel" id="p-contact-ind">
+ <div class="ph" style="background:linear-gradient(135deg,var(--PL),var(--PD));">
+  <i class="fas fa-envelope"></i><h2>Contact an Industry</h2>
+  <button class="ph-close" onclick="closePanel('p-contact-ind')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">Send a Message to an Industry 📨</div>
+  <div class="pf-sub">Fill in your details and the industry manager will contact you within 24 hours.</div>
+  <div id="ci-f">
+   <div class="pfr">
+    <div class="pfg"><label>Your Name *</label><input type="text" id="ci-name" placeholder="Full name"/><div class="pf-err" id="cie-name">Name required.</div></div>
+    <div class="pfg"><label>Phone *</label><input type="tel" id="ci-phone" placeholder="+91 98765 43210"/><div class="pf-err" id="cie-phone">Valid phone required.</div></div>
+   </div>
+   <div class="pfg"><label>Industry You Want to Contact *</label><select id="ci-ind"><option value="">Select Industry</option><option>Eco-Friendly Paper Mills</option><option>Green Biofuel Producers</option><option>Organic Animal Feed</option><option>Sustainable Compost Producers</option><option>Biodegradable Bioplastic Producers</option><option>Ethanol Distillation Companies</option><option>Premium Molasses Producers</option><option>Organic Syrup Producers</option><option>Sugarcane Charcoal Producers</option><option>Sugarcane Fiberboard Manufacturers</option><option>Sugarcane Biogas Producers</option></select><div class="pf-err" id="cie-ind">Select an industry.</div></div>
+   <div class="pfr">
+    <div class="pfg"><label>Scrap Type Available</label><select id="ci-scrap"><option>Sugarcane Bagasse</option><option>Molasses</option><option>Pulp</option><option>Fiber</option><option>Other</option></select></div>
+    <div class="pfg"><label>Quantity Available (tons)</label><input type="number" id="ci-qty" placeholder="e.g. 100"/></div>
+   </div>
+   <div class="pfg"><label>Your Message</label><textarea id="ci-msg" placeholder="Describe your scrap quality, availability, location, and your asking price..."></textarea></div>
+   <button class="pf-btn" onclick="submitContactInd()"><i class="fas fa-paper-plane"></i> Send Message</button>
+  </div>
+  <div class="data-card" id="ci-card">
+   <div class="dc-head">
+    <div class="dc-icon">📨</div>
+    <div class="dc-head-txt"><h3>Message Sent!</h3><p>The industry manager will contact you within 24 hours.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Your Name</label><span id="ci-c-name">—</span></div>
+     <div class="dc-field"><label>Phone</label><span id="ci-c-phone">—</span></div>
+     <div class="dc-field full"><label>Industry Contacted</label><span id="ci-c-ind">—</span></div>
+     <div class="dc-field"><label>Scrap Type</label><span id="ci-c-scrap">—</span></div>
+     <div class="dc-field"><label>Quantity</label><span id="ci-c-qty">—</span> tons</div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">✅ Sent</span><span class="dc-badge">📞 Response in 24hrs</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('ci-f','ci-card')"><i class="fas fa-plus"></i> Contact Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-contact-ind')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- SUPPORT -->
+<div class="panel" id="p-support">
+ <div class="ph" style="background:linear-gradient(135deg,var(--PL),var(--PD));">
+  <i class="fas fa-life-ring"></i><h2>Support Centre</h2>
+  <button class="ph-close" onclick="closePanel('p-support')"><i class="fas fa-times"></i></button>
+ </div>
+ <div class="pb">
+  <div class="pf-title">How Can We Help? 🛠️</div>
+  <div class="pf-sub">Submit your issue and our support team will respond within 4 working hours.</div>
+  <div id="sp-f">
+   <div class="pfr">
+    <div class="pfg"><label>Name *</label><input type="text" id="sp-nm" placeholder="Full name"/><div class="pf-err" id="spe-nm">Name required.</div></div>
+    <div class="pfg"><label>Email / Phone *</label><input type="text" id="sp-ct" placeholder="Email or phone"/><div class="pf-err" id="spe-ct">Contact required.</div></div>
+   </div>
+   <div class="pfg"><label>Issue Category</label><select id="sp-cat"><option>Marketplace Listing</option><option>Payment Issue</option><option>Loan Application</option><option>Land Registration</option><option>Account Issue</option><option>Technical Problem</option><option>Other</option></select></div>
+   <div class="pfg"><label>Describe Your Issue *</label><textarea id="sp-msg" placeholder="Describe your problem in detail..."></textarea><div class="pf-err" id="spe-msg">Please describe your issue.</div></div>
+   <button class="pf-btn" onclick="submitSupport()"><i class="fas fa-paper-plane"></i> Submit Support Request</button>
+  </div>
+  <div class="data-card" id="sp-card">
+   <div class="dc-head">
+    <div class="dc-icon">🎫</div>
+    <div class="dc-head-txt"><h3>Support Ticket Created!</h3><p>We'll respond within 4 working hours.</p></div>
+   </div>
+   <div class="dc-body">
+    <div class="dc-grid">
+     <div class="dc-field"><label>Name</label><span id="sp-c-nm">—</span></div>
+     <div class="dc-field"><label>Contact</label><span id="sp-c-ct">—</span></div>
+     <div class="dc-field"><label>Category</label><span id="sp-c-cat">—</span></div>
+     <div class="dc-field"><label>Ticket ID</label><span id="sp-c-id" style="color:var(--PL);font-weight:700;">—</span></div>
+    </div>
+    <div class="dc-badge-row"><span class="dc-badge">🎫 Ticket Open</span><span class="dc-badge">⏱️ 4-hr Response</span></div>
+    <div class="dc-actions">
+     <button class="dc-btn primary" onclick="resetPF('sp-f','sp-card')"><i class="fas fa-plus"></i> Submit Another</button>
+     <button class="dc-btn secondary" onclick="closePanel('p-support')"><i class="fas fa-times"></i> Close</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-bg" onclick="if(event.target===this)closeModal()">
+ <div id="modal-box">
+  <button id="modal-x" onclick="closeModal()"><i class="fas fa-times"></i></button>
+  <h3 id="modal-title">Title</h3>
+  <p id="modal-body">Body</p>
+  <button class="mb1" id="mb1" onclick="closeModal()">OK</button>
+  <button class="mb2" id="mb2" onclick="closeModal()" style="display:none">Cancel</button>
+ </div>
+</div>
+<div id="toast"></div>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero fadeup" id="top">
+ <div class="hero-cnt">
+  <h2>Turning <span>Sugarcane Waste</span><br>Into Green Opportunity</h2>
+  <p>Connect with verified industries, trade agricultural scrap, discover prime lands, and access sustainable financing — all on one trusted platform.</p>
+  <div class="search-bar">
+   <input type="text" id="srch" placeholder="Search industries, products, lands…"/>
+   <button onclick="doSearch()"><i class="fas fa-search"></i> Search</button>
+  </div>
+ </div>
+</section>
+
+<main>
+
+<!-- ═══ INDUSTRY DIRECTORY ═══ -->
+<div class="sw" id="industry">
+ <div class="sec-ttl pulse">🏭 Industry Directory <span class="bdg">Verified</span></div>
+ <div class="g3">
+
+  <div class="ic c1"><span class="ic-rib r-ex">Excellent</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#d1fae5"/><rect x="22" y="52" width="76" height="42" rx="4" fill="#10b981"/><rect x="30" y="43" width="60" height="14" rx="3" fill="#059669"/><rect x="38" y="28" width="11" height="19" rx="2" fill="#34d399"/><rect x="54" y="23" width="13" height="24" rx="2" fill="#34d399"/><rect x="71" y="30" width="11" height="17" rx="2" fill="#34d399"/><rect x="35" y="62" width="9" height="19" rx="1" fill="#fff" opacity=".7"/><rect x="51" y="62" width="9" height="19" rx="1" fill="#fff" opacity=".7"/><rect x="67" y="62" width="9" height="19" rx="1" fill="#fff" opacity=".7"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#065f46" font-weight="bold">PAPER MILLS</text></svg></div>
+   <h4>Eco-Friendly Paper Mills</h4><p class="dsc">Sustainable paper using sugarcane bagasse — eliminating need for virgin wood pulp entirely.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 50,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Chennai &amp; Hyderabad</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹3,200–₹3,800/ton</div><div class="mr"><i class="fas fa-users"></i> 1,200+ Employees · Est. 2005</div><div class="mr st"><i class="fas fa-star"></i> ★★★★★ Excellent · ISO 9001</div></div>
+   <div class="ic-tags"><span class="ic-tag">🌿 Eco Cert</span><span class="ic-tag">📦 Bulk Buyer</span><span class="ic-tag">🏆 Top Rated</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c2"><span class="ic-rib r-vg">Very Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#dbeafe"/><ellipse cx="60" cy="70" rx="30" ry="18" fill="#3b82f6"/><path d="M60 28 Q47 52 52 70 Q60 80 68 70 Q73 52 60 28Z" fill="#2563eb"/><circle cx="60" cy="70" r="8" fill="#1d4ed8"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#1e40af" font-weight="bold">BIOFUEL</text></svg></div>
+   <h4>Green Biofuel Producers</h4><p class="dsc">Converting sugarcane scrap into clean renewable biofuel powering thousands of vehicles.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 70,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Vijayawada, AP</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹2,800–₹3,400/ton</div><div class="mr"><i class="fas fa-users"></i> 850+ Employees · Est. 2010</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Very Good · MNRE</div></div>
+   <div class="ic-tags"><span class="ic-tag">♻️ Renewable</span><span class="ic-tag">⛽ Biofuel</span><span class="ic-tag">🌍 Carbon Neutral</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c3"><span class="ic-rib r-gd">Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#fef9c3"/><rect x="38" y="52" width="44" height="36" rx="6" fill="#f59e0b"/><rect x="46" y="33" width="28" height="24" rx="4" fill="#d97706"/><circle cx="60" cy="45" r="8" fill="#fbbf24"/><path x="50" y="64" d="M50 64 Q60 76 70 64" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#854d0e" font-weight="bold">ANIMAL FEED</text></svg></div>
+   <h4>Organic Animal Feed</h4><p class="dsc">High-protein certified organic animal feed from sugarcane scrap for farms across 4 states.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 30,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Warangal, TG</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹1,800–₹2,500/ton</div><div class="mr"><i class="fas fa-users"></i> 420+ Employees · Est. 2012</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Good · FSSAI</div></div>
+   <div class="ic-tags"><span class="ic-tag">🐄 Livestock</span><span class="ic-tag">🌾 Organic</span><span class="ic-tag">✅ FSSAI</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c4"><span class="ic-rib r-ex">Excellent</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#ede9fe"/><path d="M60 32 Q42 52 47 70 Q52 85 60 88 Q68 85 73 70 Q78 52 60 32Z" fill="#8b5cf6"/><circle cx="60" cy="84" r="7" fill="#6d28d9"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#5b21b6" font-weight="bold">COMPOST</text></svg></div>
+   <h4>Sustainable Compost Producers</h4><p class="dsc">Premium organic compost from sugarcane waste enriching over 80,000 acres annually.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 40,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Nalgonda, TG</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹2,000–₹2,800/ton</div><div class="mr"><i class="fas fa-users"></i> 560+ Employees · Est. 2008</div><div class="mr st"><i class="fas fa-star"></i> ★★★★★ Excellent · Organic India</div></div>
+   <div class="ic-tags"><span class="ic-tag">🌿 Compost</span><span class="ic-tag">🏅 Award Win</span><span class="ic-tag">🌍 Eco Hero</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c5"><span class="ic-rib r-vg">Very Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#fce7f3"/><rect x="26" y="46" width="68" height="48" rx="8" fill="#ec4899"/><rect x="34" y="36" width="52" height="15" rx="4" fill="#db2777"/><circle cx="60" cy="68" r="12" fill="#fce7f3"/><text x="60" y="73" font-size="10" text-anchor="middle" fill="#9d174d" font-weight="bold">♻</text><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#9d174d" font-weight="bold">BIOPLASTICS</text></svg></div>
+   <h4>Biodegradable Bioplastic Producers</h4><p class="dsc">100% biodegradable packaging from sugarcane scrap replacing single-use plastics at scale.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 60,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Bengaluru, KA</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹3,000–₹4,200/ton</div><div class="mr"><i class="fas fa-users"></i> 680+ Employees · Est. 2015</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Very Good · BIS</div></div>
+   <div class="ic-tags"><span class="ic-tag">♻️ Biodegradable</span><span class="ic-tag">🚫 No Plastic</span><span class="ic-tag">🔬 R&amp;D</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c6"><span class="ic-rib r-gd">Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#ccfbf1"/><rect x="42" y="42" width="36" height="52" rx="6" fill="#14b8a6"/><ellipse cx="60" cy="42" rx="18" ry="8" fill="#0d9488"/><ellipse cx="60" cy="72" rx="13" ry="5" fill="#99f6e4" opacity=".8"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#115e59" font-weight="bold">JUICE CO.</text></svg></div>
+   <h4>Fresh Sugarcane Juice Producers</h4><p class="dsc">Cold-pressed juice supplied to retail chains, hospitals &amp; consumers across 4 states daily.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 20,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Vijayawada, AP</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹1,500–₹2,200/ton</div><div class="mr"><i class="fas fa-users"></i> 310+ Employees · Est. 2018</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Good · FSSAI &amp; ISO 22000</div></div>
+   <div class="ic-tags"><span class="ic-tag">🥤 Cold Press</span><span class="ic-tag">🏪 Retail</span><span class="ic-tag">🌡️ Cold Chain</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c7"><span class="ic-rib r-ex">Excellent</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#ffedd5"/><rect x="37" y="44" width="46" height="52" rx="6" fill="#f97316"/><ellipse cx="60" cy="44" rx="20" ry="8" fill="#ea580c"/><rect x="54" y="27" width="13" height="21" rx="4" fill="#fb923c"/><circle cx="60" cy="70" r="11" fill="#ffedd5"/><text x="60" y="74" text-anchor="middle" font-size="9" fill="#c2410c" font-weight="bold">C₂H₅</text><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#7c2d12" font-weight="bold">ETHANOL</text></svg></div>
+   <h4>Ethanol Distillation Companies</h4><p class="dsc">India's top ethanol producer from sugarcane scrap — supplying EBP blending to oil companies.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 80,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Rajahmundry, AP</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹3,500–₹4,500/ton</div><div class="mr"><i class="fas fa-users"></i> 1,500+ Employees · Est. 2011</div><div class="mr st"><i class="fas fa-star"></i> ★★★★★ Excellent · Govt. EBP</div></div>
+   <div class="ic-tags"><span class="ic-tag">⛽ EBP Blend</span><span class="ic-tag">🏛️ Govt</span><span class="ic-tag">💯 Pure</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c8"><span class="ic-rib r-vg">Very Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#cffafe"/><path d="M32 80 Q32 52 60 42 Q88 52 88 80 Q88 96 60 100 Q32 96 32 80Z" fill="#06b6d4"/><path d="M42 75 Q42 58 60 51 Q78 58 78 75" fill="#0891b2"/><circle cx="60" cy="67" r="13" fill="#cffafe"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#155e75" font-weight="bold">MOLASSES</text></svg></div>
+   <h4>Premium Molasses Producers</h4><p class="dsc">Food-grade and industrial molasses for baking, spirits, and fermentation industries.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 90,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Nellore, AP</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹2,400–₹3,100/ton</div><div class="mr"><i class="fas fa-users"></i> 730+ Employees · Est. 2009</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Very Good · Export Cert</div></div>
+   <div class="ic-tags"><span class="ic-tag">🍯 Food Grade</span><span class="ic-tag">✈️ Export</span><span class="ic-tag">🔬 Lab Tested</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c9"><span class="ic-rib r-ex">Excellent</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#f7fee7"/><rect x="38" y="48" width="44" height="50" rx="8" fill="#84cc16"/><ellipse cx="60" cy="48" rx="19" ry="8" fill="#65a30d"/><path d="M51 66 Q60 86 69 66" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="56" r="7" fill="#ecfccb"/><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#3f6212" font-weight="bold">ORG. SYRUP</text></svg></div>
+   <h4>Organic Syrup Producers</h4><p class="dsc">USDA certified-organic syrups from sugarcane for FMCG, health food, and global markets.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 100,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Pune, MH</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹3,200–₹4,800/ton</div><div class="mr"><i class="fas fa-users"></i> 920+ Employees · Est. 2013</div><div class="mr st"><i class="fas fa-star"></i> ★★★★★ Excellent · USDA Organic</div></div>
+   <div class="ic-tags"><span class="ic-tag">🌿 USDA</span><span class="ic-tag">🌍 Export</span><span class="ic-tag">🏅 Premium</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c10"><span class="ic-rib r-vg">Very Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#fee2e2"/><path d="M46 84 L60 32 L74 84 Q69 96 60 98 Q51 96 46 84Z" fill="#dc2626"/><path d="M54 81 L60 46 L66 81" fill="#991b1b"/><circle cx="60" cy="84" r="7" fill="#7f1d1d"/><text x="60" y="110" text-anchor="middle" font-size="8.5" fill="#7f1d1d" font-weight="bold">CHARCOAL</text></svg></div>
+   <h4>Sugarcane Charcoal Producers</h4><p class="dsc">Premium activated charcoal from sugarcane waste for industrial filtration and BBQ use.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 50,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Khammam, TG</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹2,600–₹3,400/ton</div><div class="mr"><i class="fas fa-users"></i> 390+ Employees · Est. 2014</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Very Good · Activated</div></div>
+   <div class="ic-tags"><span class="ic-tag">🔥 Activated</span><span class="ic-tag">🏭 Industrial</span><span class="ic-tag">🍖 BBQ Grade</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c11"><span class="ic-rib r-gd">Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#ede9fe"/><rect x="24" y="51" width="72" height="44" rx="5" fill="#7c3aed"/><rect x="29" y="46" width="62" height="10" rx="3" fill="#6d28d9"/><line x1="41" y1="51" x2="41" y2="95" stroke="#a78bfa" stroke-width="2"/><line x1="60" y1="51" x2="60" y2="95" stroke="#a78bfa" stroke-width="2"/><line x1="79" y1="51" x2="79" y2="95" stroke="#a78bfa" stroke-width="2"/><line x1="24" y1="66" x2="96" y2="66" stroke="#a78bfa" stroke-width="2"/><line x1="24" y1="80" x2="96" y2="80" stroke="#a78bfa" stroke-width="2"/><text x="60" y="110" text-anchor="middle" font-size="8.5" fill="#4c1d95" font-weight="bold">FIBERBOARD</text></svg></div>
+   <h4>Sugarcane Fiberboard Manufacturers</h4><p class="dsc">Durable moisture-resistant fiberboards from sugarcane pulp for furniture and construction.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 60,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Coimbatore, TN</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹2,200–₹3,000/ton</div><div class="mr"><i class="fas fa-users"></i> 480+ Employees · Est. 2016</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Good · BIS IS 12406</div></div>
+   <div class="ic-tags"><span class="ic-tag">🪵 Board</span><span class="ic-tag">🏠 Construction</span><span class="ic-tag">💧 Waterproof</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+  <div class="ic c12"><span class="ic-rib r-vg">Very Good</span>
+   <div class="ic-logo"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="#cffafe"/><rect x="34" y="54" width="52" height="40" rx="8" fill="#0891b2"/><ellipse cx="60" cy="54" rx="21" ry="8" fill="#0e7490"/><path d="M48 38 Q48 27 60 25 Q72 27 72 38" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="74" r="9" fill="#cffafe"/><text x="60" y="78" text-anchor="middle" font-size="9" fill="#0e7490" font-weight="bold">⚡</text><text x="60" y="108" text-anchor="middle" font-size="8.5" fill="#155e75" font-weight="bold">BIOGAS</text></svg></div>
+   <h4>Sugarcane Biogas Producers</h4><p class="dsc">Anaerobic digestion of sugarcane waste into clean cooking and industrial biogas for 12,000+ homes.</p>
+   <div class="ic-meta"><div class="mr req"><i class="fas fa-boxes"></i> Requirement: 70,000 tons/year</div><div class="mr"><i class="fas fa-map-marker-alt"></i> Karimnagar, TG</div><div class="mr"><i class="fas fa-rupee-sign"></i> Pays ₹2,500–₹3,200/ton</div><div class="mr"><i class="fas fa-users"></i> 540+ Employees · Est. 2017</div><div class="mr st"><i class="fas fa-star"></i> ★★★★ Very Good · MNRE</div></div>
+   <div class="ic-tags"><span class="ic-tag">💨 Clean Gas</span><span class="ic-tag">🏡 12K Homes</span><span class="ic-tag">🌍 Net Zero</span></div>
+   <div class="cbtns"><button class="b-sell" onclick="openPanel('p-sell')">Sell Scrap</button><button class="b-ctc" onclick="openPanel('p-contact-ind')">Contact Manager</button></div>
+  </div>
+
+ </div>
+</div>
+
+<!-- ═══ MARKETPLACE ═══ -->
+<div class="sw" id="marketplace">
+ <div class="sec-ttl">🛒 Marketplace</div>
+ <div class="mp-grid">
+  <div class="mc m1"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/2518861/pexels-photo-2518861.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Bagasse" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">🌾</div><div class="mc-bd"><h4>Sugarcane Bagasse</h4><div class="mm"><span><strong>Qty:</strong> 100 tons</span><span><strong>Quality:</strong> High</span><span><strong>Moisture:</strong> &lt;12%</span><span><strong>Location:</strong> Vijayawada</span></div><span class="mp-price">₹ 3,500 / ton</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m2"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/5765/sugar-food-kitchen-cooking.jpg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Molasses" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#fef9c3,#fde68a);">🍯</div><div class="mc-bd"><h4>Sugarcane Molasses</h4><div class="mm"><span><strong>Qty:</strong> 200 tons</span><span><strong>Quality:</strong> Medium</span><span><strong>Brix:</strong> 85°</span><span><strong>Location:</strong> Hyderabad</span></div><span class="mp-price">₹ 2,100 / ton</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m3"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/1301585/pexels-photo-1301585.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Pulp" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">📄</div><div class="mc-bd"><h4>Sugarcane Pulp</h4><div class="mm"><span><strong>Qty:</strong> 150 tons</span><span><strong>Quality:</strong> High</span><span><strong>Fibre:</strong> 45%+</span><span><strong>Location:</strong> Visakhapatnam</span></div><span class="mp-price">₹ 2,800 / ton</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m4"><span class="mc-badge li">🔶 Limited</span><img class="mc-img" src="https://images.pexels.com/photos/2109099/pexels-photo-2109099.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Juice" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#a7f3d0,#6ee7b7);">🥤</div><div class="mc-bd"><h4>Fresh Sugarcane Juice</h4><div class="mm"><span><strong>Qty:</strong> 500 L</span><span><strong>Quality:</strong> Fresh A+</span><span><strong>Shelf:</strong> 72 hrs</span><span><strong>Location:</strong> Vijayawada</span></div><span class="mp-price">₹ 150 / liter</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m5"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/4397840/pexels-photo-4397840.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Syrup" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">🧴</div><div class="mc-bd"><h4>Sugarcane Syrup</h4><div class="mm"><span><strong>Qty:</strong> 300 L</span><span><strong>Quality:</strong> Premium</span><span><strong>Brix:</strong> 68°</span><span><strong>Location:</strong> Hyderabad</span></div><span class="mp-price">₹ 350 / liter</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m6"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/5945559/pexels-photo-5945559.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Fiber" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">🌿</div><div class="mc-bd"><h4>Sugarcane Fiber</h4><div class="mm"><span><strong>Qty:</strong> 200 tons</span><span><strong>Quality:</strong> High</span><span><strong>Purity:</strong> 92%</span><span><strong>Location:</strong> Vijayawada</span></div><span class="mp-price">₹ 4,200 / ton</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m7"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/1111315/pexels-photo-1111315.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Charcoal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#374151,#1f2937);color:#fff;">🔥</div><div class="mc-bd"><h4>Sugarcane Charcoal</h4><div class="mm"><span><strong>Qty:</strong> 100 tons</span><span><strong>Quality:</strong> Activated</span><span><strong>Grade:</strong> Industrial</span><span><strong>Location:</strong> Hyderabad</span></div><span class="mp-price">₹ 10,500 / ton</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m8"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/414612/pexels-photo-414612.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Biogas" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#cffafe,#a5f3fc);">💨</div><div class="mc-bd"><h4>Sugarcane Biogas</h4><div class="mm"><span><strong>Qty:</strong> 1,000 m³</span><span><strong>Quality:</strong> Industrial</span><span><strong>CH4:</strong> 68%+</span><span><strong>Location:</strong> Vijayawada</span></div><span class="mp-price">₹ 14,000 / m³</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+  <div class="mc m9"><span class="mc-badge av">🟢 Available</span><img class="mc-img" src="https://images.pexels.com/photos/1301856/pexels-photo-1301856.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Biofertilizer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="mc-fb" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">🌱</div><div class="mc-bd"><h4>Sugarcane Biofertilizer</h4><div class="mm"><span><strong>Qty:</strong> 500 tons</span><span><strong>Quality:</strong> Organic</span><span><strong>NPK:</strong> 4:2:3</span><span><strong>Location:</strong> Hyderabad</span></div><span class="mp-price">₹ 7,000 / ton</span><button class="b-sup" onclick="openPanel('p-buy-req')">Contact Supplier</button></div></div>
+ </div>
+</div>
+
+<!-- ═══ LANDS ═══ -->
+<div class="sw" id="lands">
+ <div class="sec-ttl">🏞️ Featured Lands</div>
+ <div class="land-note"><span>✅ Government-Approved · Title-Verified · Ready for Industrial Use</span></div>
+ <div class="g3">
+  <div class="lc l1"><img class="lc-img" src="https://images.pexels.com/photos/440731/pexels-photo-440731.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Golden Harvest" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="lc-fb" style="background:linear-gradient(135deg,#d1fae5,#6ee7b7);">🌾</div><div class="lc-bd"><span class="tbdg ta">Agricultural</span><h4>Golden Harvest Fields</h4><p>📍 Warangal, TG &nbsp;|&nbsp; 📐 50 acres</p><p>🌿 Black cotton soil · 3 bore wells · Connected road</p><div class="lc-price">₹ 2,00,00,000</div><button class="b-sup" onclick="openPanel('p-land-reg')">Register Interest</button></div></div>
+  <div class="lc l2"><img class="lc-img" src="https://images.pexels.com/photos/1370704/pexels-photo-1370704.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Hyderabad Serenity" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="lc-fb" style="background:linear-gradient(135deg,#ede9fe,#c4b5fd);">🏘️</div><div class="lc-bd"><span class="tbdg tr">Residential</span><h4>Hyderabad Serenity Haven</h4><p>📍 Hyderabad, TG &nbsp;|&nbsp; 📐 30 acres</p><p>🏘️ Gated · 24/7 security · Near ORR · HMDA</p><div class="lc-price">₹ 3,50,00,000</div><button class="b-sup" onclick="openPanel('p-land-reg')">Register Interest</button></div></div>
+  <div class="lc l3"><img class="lc-img" src="https://images.pexels.com/photos/1134166/pexels-photo-1134166.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Karimnagar Hub" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="lc-fb" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">🏭</div><div class="lc-bd"><span class="tbdg tc">Commercial</span><h4>Karimnagar Business Hub</h4><p>📍 Karimnagar, TG &nbsp;|&nbsp; 📐 20 acres</p><p>🏭 Industrial zone · Power assured · NH-163</p><div class="lc-price">₹ 5,00,00,000</div><button class="b-sup" onclick="openPanel('p-land-reg')">Register Interest</button></div></div>
+  <div class="lc l4"><img class="lc-img" src="https://images.pexels.com/photos/235725/pexels-photo-235725.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Nalgonda Plains" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="lc-fb" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4);">🌾</div><div class="lc-bd"><span class="tbdg ta">Agricultural</span><h4>Nalgonda Fertile Plains</h4><p>📍 Nalgonda, TG &nbsp;|&nbsp; 📐 40 acres</p><p>🌾 Canal irrigated · Sugarcane-ready · RERA</p><div class="lc-price">₹ 1,50,00,000</div><button class="b-sup" onclick="openPanel('p-land-reg')">Register Interest</button></div></div>
+  <div class="lc l5"><img class="lc-img" src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Khammam Retreat" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="lc-fb" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">🌳</div><div class="lc-bd"><span class="tbdg tr">Residential</span><h4>Khammam Tranquil Retreat</h4><p>📍 Khammam, TG &nbsp;|&nbsp; 📐 25 acres</p><p>🌳 Tree-lined · Near hospital &amp; school · Clear title</p><div class="lc-price">₹ 2,80,00,000</div><button class="b-sup" onclick="openPanel('p-land-reg')">Register Interest</button></div></div>
+  <div class="lc l6"><img class="lc-img" src="https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Medchal Park" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="lc-fb" style="background:linear-gradient(135deg,#ffedd5,#fed7aa);">🏢</div><div class="lc-bd"><span class="tbdg tc">Commercial</span><h4>Medchal Corporate Park</h4><p>📍 Medchal, TG &nbsp;|&nbsp; 📐 15 acres</p><p>🏢 SEZ eligible · Metro · 3-phase power</p><div class="lc-price">₹ 4,00,00,000</div><button class="b-sup" onclick="openPanel('p-land-reg')">Register Interest</button></div></div>
+ </div>
+</div>
+
+<!-- ═══ LOANS ═══ -->
+<div class="sw" id="loans">
+ <div class="sec-ttl">💰 Loan Features</div>
+ <div class="loan-grid">
+  <div class="loan-c ln1"><h4>🌾 Agricultural Loans</h4><p>Special loans for sugarcane farmers with harvest-aligned repayment.</p><div class="lm">Up to ₹25 lakhs · 7% p.a. · 7-yr repayment · Min. 2 yrs experience</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln2"><h4>🛠️ Equipment Financing</h4><p>Finance machinery, harvesters, and processing equipment.</p><div class="lm">Up to ₹50 lakhs · 48-hr approval · Zero processing fee</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln3"><h4>📈 Business Expansion</h4><p>Scale your sugarcane operations with customised financing.</p><div class="lm">Up to ₹2 Cr · Flexible EMI · Growth plan required</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln4"><h4>🏡 Home Loans</h4><p>Affordable home loans with low down payments for agri workers.</p><div class="lm">From 7.5% p.a. · Up to 20 yrs · Low documentation</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln5"><h4>🚜 Tractor Loans</h4><p>Purchase tractors with instant sanction in 5 working days.</p><div class="lm">Up to ₹15 lakhs · 0% processing fee · Quick sanction</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln6"><h4>🌍 Green Energy Loans</h4><p>Fund solar panels, biogas plants, and renewable energy.</p><div class="lm">Up to ₹30 lakhs · PM-KUSUM eligible · 5% rate</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln7"><h4>🌊 Irrigation Loans</h4><p>Install drip or sprinkler irrigation to boost yields.</p><div class="lm">Up to ₹25 lakhs · PMKSY subsidy · Improved yields</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln8"><h4>🌾 Organic Farming</h4><p>Cover certification costs for organic farming transition.</p><div class="lm">Up to ₹10 lakhs · PGS-India support · Premium markets</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+  <div class="loan-c ln9"><h4>🌱 Crop Insurance</h4><p>Finance PMFBY premiums for complete harvest protection.</p><div class="lm">PMFBY scheme · Low premiums · Full value coverage</div><div class="loan-btns"><button class="b-apply" onclick="openPanel('p-loan-apply')">Apply Now</button><button class="b-elig" onclick="openPanel('p-loan-check')">Check Eligibility</button></div></div>
+ </div>
+</div>
+
+<!-- ═══ SIGN UP ═══ -->
+<div class="form-wrap" id="signup-form">
+ <div class="form-title">📋 Create Your Free Account</div>
+ <div class="form-sub">Join Grass Platform — free to join, start selling or buying today.</div>
+ <div id="mf-inner">
+  <form id="mf" novalidate autocomplete="off">
+   <div class="frow">
+    <div class="fg"><label>Email *</label><input type="email" id="r-email" placeholder="you@example.com"/><div class="em" id="e-email">Valid email required.</div></div>
+    <div class="fg"><label>Phone *</label><input type="tel" id="r-phone" placeholder="+91 98765 43210"/><div class="em" id="e-phone">Valid 10-digit number required.</div></div>
+   </div>
+   <div class="frow">
+    <div class="fg"><label>Password *</label><input type="password" id="r-pass" placeholder="Min. 8 characters"/><div class="em" id="e-pass">Min. 8 characters required.</div></div>
+    <div class="fg"><label>Confirm Password *</label><input type="password" id="r-cpass" placeholder="Repeat password"/><div class="em" id="e-cpass">Passwords do not match.</div></div>
+   </div>
+   <div class="frow">
+    <div class="fg"><label>Full Name *</label><input type="text" id="r-name" placeholder="Your full name"/><div class="em" id="e-name">Full name required.</div></div>
+    <div class="fg"><label>Account Type</label><select id="r-role"><option value="">Select</option><option>Farmer / Scrap Seller</option><option>Industry / Buyer</option><option>Agent / Broker</option><option>Other</option></select></div>
+   </div>
+   <div class="frow">
+    <div class="fg"><label>City</label><input type="text" id="r-city" placeholder="Hyderabad"/></div>
+    <div class="fg"><label>Country</label><select id="r-country"><option>India</option><option>USA</option><option>Canada</option><option>UK</option><option>Australia</option></select></div>
+   </div>
+   <div class="ck-row"><input type="checkbox" id="r-terms"/><label for="r-terms">I agree to the <a href="#" onclick="return false;">Terms &amp; Conditions</a> and <a href="#" onclick="return false;">Privacy Policy</a> *</label></div>
+   <div class="em" id="e-terms" style="margin-bottom:10px;">You must accept the Terms &amp; Conditions.</div>
+   <div class="ck-row" style="margin-top:4px;"><input type="checkbox" id="r-news" checked/><label for="r-news">Subscribe to newsletter — deals, tips &amp; alerts</label></div>
+   <button type="button" class="b-sub-main" onclick="submitMainForm()"><i class="fas fa-user-plus"></i> Create My Account — Free</button>
+  </form>
+  <div class="or-div">Or continue with</div>
+  <div class="soc-btns">
+   <button class="sb-soc g" onclick="showToast('↗️ Redirecting to Google…')"><i class="fab fa-google"></i> Google</button>
+   <button class="sb-soc f" onclick="showToast('↗️ Redirecting to Facebook…')"><i class="fab fa-facebook-f"></i> Facebook</button>
+   <button class="sb-soc gh" onclick="showToast('↗️ Redirecting to GitHub…')"><i class="fab fa-github"></i> GitHub</button>
+  </div>
+  <div class="lnk-row"><a href="#" onclick="openPanel('p-login');return false;">Already have an account? Login →</a></div>
+ </div>
+ <!-- SUCCESS DATA CARD -->
+ <div id="mf-success" style="display:none;">
+  <div style="background:linear-gradient(135deg,#f0ebff,#faf8ff);border:2px solid var(--PB);border-radius:var(--rL);overflow:hidden;">
+   <div style="background:linear-gradient(135deg,var(--PL),var(--PD));padding:22px 24px;display:flex;align-items:center;gap:14px;">
+    <div style="width:54px;height:54px;background:rgba(255,255,255,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;">🎉</div>
+    <div><h3 style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:3px;">Account Created Successfully!</h3><p style="font-size:.8rem;color:rgba(255,255,255,.82);">Welcome to Grass Platform 🌿</p></div>
+   </div>
+   <div style="padding:22px 24px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+     <div style="background:#fff;border-radius:10px;padding:11px 14px;border:1px solid var(--PB);"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--PM);margin-bottom:3px;">Full Name</div><div style="font-size:.88rem;font-weight:600;" id="mf-show-name">—</div></div>
+     <div style="background:#fff;border-radius:10px;padding:11px 14px;border:1px solid var(--PB);"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--PM);margin-bottom:3px;">Account Type</div><div style="font-size:.88rem;font-weight:600;" id="mf-show-role">—</div></div>
+     <div style="background:#fff;border-radius:10px;padding:11px 14px;border:1px solid var(--PB);"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--PM);margin-bottom:3px;">Email</div><div style="font-size:.88rem;font-weight:600;" id="mf-show-email">—</div></div>
+     <div style="background:#fff;border-radius:10px;padding:11px 14px;border:1px solid var(--PB);"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--PM);margin-bottom:3px;">Location</div><div style="font-size:.88rem;font-weight:600;" id="mf-show-city">—</div></div>
+     <div style="background:#fff;border-radius:10px;padding:11px 14px;border:1px solid var(--PB);grid-column:1/-1;"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--PM);margin-bottom:3px;">Account Status</div><div style="font-size:.88rem;font-weight:600;color:var(--green);">✅ Active — Verification Email Sent</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+     <span style="padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;background:linear-gradient(135deg,var(--PL),var(--PM));color:#fff;">🌿 Grass Member</span>
+     <span style="padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;background:linear-gradient(135deg,var(--green),#065f46);color:#fff;">📧 Email Sent</span>
+    </div>
+    <div style="display:flex;gap:10px;">
+     <button style="flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;font-size:.84rem;cursor:pointer;font-family:'Syne',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--PL);color:#fff;" onclick="gotoS('industry')"><i class="fas fa-industry"></i> Explore Industries</button>
+     <button style="flex:1;padding:10px;border:1.5px solid var(--PB);border-radius:10px;font-weight:700;font-size:.84rem;cursor:pointer;font-family:'Syne',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--PG);color:var(--PL);" onclick="resetMainForm()"><i class="fas fa-user-plus"></i> New Account</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div class="sw" id="contact">
+ <div class="sec-ttl">📬 Contact Us</div>
+ <div class="grid-cards">
+  <div class="cc" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);border:2px solid #a78bfa;"><h4>📞 By Phone</h4><p>Dedicated support Mon–Fri 9am–6pm IST.</p><a onclick="doModal('📞 Phone Support','+91 40 1234 5678 · Mon–Fri 9am–6pm IST. Log in for priority routing to your account manager.');return false;">Log In to Call</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#059669,#065f46);border:2px solid #34d399;"><h4>📝 Support Case</h4><p>Submit a ticket, we respond within 4 hours.</p><a onclick="openPanel('p-support');return false;">Start Here</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#2563eb,#1e40af);border:2px solid #60a5fa;"><h4>💬 Live Chat</h4><p>Chat with our team 7 days a week, 9am–9pm.</p><a onclick="document.getElementById('chat-btn').click();return false;">Start Chat →</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#d97706,#92400e);border:2px solid #fbbf24;"><h4>📧 Email Us</h4><p>support@grassplatform.com — 4-hr response.</p><a href="mailto:support@grassplatform.com">Email Now</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#dc2626,#991b1b);border:2px solid #f87171;"><h4>🏢 Visit Us</h4><p>Green Square, Banjara Hills, Hyderabad 500034.</p><a href="https://www.google.com/maps" target="_blank">Get Directions</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#0891b2,#155e75);border:2px solid #22d3ee;"><h4>📚 FAQ</h4><p>Quick answers on listings, loans &amp; payments.</p><a onclick="doModal('📚 FAQ','Q: How to sell? → Sign up, click Sell Scrap. Q: Lands verified? → Yes, govt-approved. Q: Loan approval? → 3–5 days. Q: Free? → Free to join.');return false;">View FAQ</a></div>
+ </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="sw" id="about">
+ <div class="sec-ttl">🌿 About Grass</div>
+ <div class="grid-cards">
+  <div class="cc" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);border:2px solid #a78bfa;"><h4>📑 Bookmarks</h4><p>Save favourite listings and access quickly.</p><a onclick="showToast('📑 Log in to view bookmarks.');return false;">View Bookmarks</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#059669,#065f46);border:2px solid #34d399;"><h4>🕒 History</h4><p>Full record of sales, purchases, and loans.</p><a onclick="showToast('🕒 Log in to view history.');return false;">View History</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#2563eb,#1e40af);border:2px solid #60a5fa;"><h4>👥 Our Agents</h4><p>50+ agricultural &amp; financial experts, 6 days/week.</p><a onclick="doModal('👥 Our Agents','Certified agronomists, finance experts, and supply chain specialists. Available via live chat, email, and phone.');return false;">Meet Agents</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#d97706,#92400e);border:2px solid #fbbf24;"><h4>📄 Documentation</h4><p>User guides, API docs &amp; integration manuals.</p><a onclick="doModal('📄 Docs','Full documentation at docs.grassplatform.com — Farmer guide, Industry guide, Loan walkthrough, API reference.');return false;">View Docs</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#dc2626,#991b1b);border:2px solid #f87171;"><h4>🛠️ 24/7 Support</h4><p>Round-the-clock online support for all users.</p><a onclick="openPanel('p-support')">Get Support</a></div>
+  <div class="cc" style="background:linear-gradient(135deg,#0891b2,#155e75);border:2px solid #22d3ee;"><h4>🌐 Our Mission</h4><p>Zero agricultural waste, maximum rural income.</p><a onclick="doModal('🌿 About Grass','Founded 2021. We bridge sugarcane farmers and sustainable industries across Telangana, AP, Karnataka, Tamil Nadu, Maharashtra and Gujarat.');return false;">Learn More</a></div>
+ </div>
+</div>
+
+<!-- ═══ RESOURCES ═══ -->
+<div class="sw" id="resources">
+ <div class="sec-ttl">📖 Resource Centre</div>
+ <div class="g3">
+  <div class="rc r1"><img class="rc-img" src="https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg?auto=compress&cs=tinysrgb&w=600&h=380&fit=crop" alt="Scrap Guide" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="rc-fb" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">📗</div><div class="rc-bd"><h4>Sugarcane Scrap Management Guide</h4><p>Collection, grading, bulk storage, pricing, and connecting with verified buyers on Grass platform.</p><div class="rc-btns"><button class="b-rd" onclick="doModal('📗 Scrap Guide','Covers: Collection logistics, moisture grading, storage, pricing strategy, and govt schemes. Available in English, Hindi & Telugu.')">Read More</button><button class="b-dl" onclick="showToast('📥 Download started!')">Download</button></div></div></div>
+  <div class="rc r2"><img class="rc-img" src="https://images.pexels.com/photos/440731/pexels-photo-440731.jpeg?auto=compress&cs=tinysrgb&w=600&h=380&fit=crop" alt="Farming" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="rc-fb" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">🌾</div><div class="rc-bd"><h4>Sustainable Farming Practices</h4><p>Improve yield by 30% and cut input costs using modern techniques proven by 5,000+ Grass farmers.</p><div class="rc-btns"><button class="b-rd" onclick="doModal('🌾 Sustainable Farming','Crop rotation, natural fertilisation, drip irrigation, soil health, IPM, and govt subsidies covered.')">Read More</button><button class="b-dl" onclick="showToast('📥 Download started!')">Download</button></div></div></div>
+  <div class="rc r3"><img class="rc-img" src="https://images.pexels.com/photos/1301585/pexels-photo-1301585.jpeg?auto=compress&cs=tinysrgb&w=600&h=380&fit=crop" alt="Organic" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" loading="lazy"/><div class="rc-fb" style="background:linear-gradient(135deg,#fef9c3,#fde68a);">🌱</div><div class="rc-bd"><h4>Organic Farming Methods</h4><p>Go organic — soil prep, PGS-India certification, and accessing 30–50% price premiums in organic markets.</p><div class="rc-btns"><button class="b-rd" onclick="doModal('🌱 Organic Farming','Covers: Soil assessment, composting, bio-pesticides, PGS-India certification, organic buyers, and premium pricing.')">Read More</button><button class="b-dl" onclick="showToast('📥 Download started!')">Download</button></div></div></div>
+ </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="fi">
+  <div><h4>Quick Links</h4><ul>
+   <li><a onclick="gotoS('about')">About Us</a></li><li><a onclick="showToast('Privacy Policy — soon.')">Privacy Policy</a></li>
+   <li><a onclick="showToast('Terms of Service — soon.')">Terms of Service</a></li><li><a onclick="gotoS('contact')">Contact Us</a></li>
+   <li><a onclick="doModal('FAQ','How to sell → Sign up, click Sell Scrap. Lands verified → Yes. Loan time → 3–5 days. Free → Yes.')">FAQ</a></li>
+   <li><a onclick="showToast('Blog — coming soon!')">Blog</a></li><li><a onclick="showToast('Careers — coming soon!')">Careers</a></li>
+  </ul></div>
+  <div><h4>Follow Us</h4><ul>
+   <li><a onclick="showToast('Opening Facebook…')"><i class="fab fa-facebook"></i> Facebook</a></li>
+   <li><a onclick="showToast('Opening Twitter/X…')"><i class="fab fa-twitter"></i> Twitter/X</a></li>
+   <li><a onclick="showToast('Opening Instagram…')"><i class="fab fa-instagram"></i> Instagram</a></li>
+   <li><a onclick="showToast('Opening LinkedIn…')"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+   <li><a onclick="showToast('Opening YouTube…')"><i class="fab fa-youtube"></i> YouTube</a></li>
+   <li><a onclick="showToast('Opening WhatsApp…')"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+  </ul></div>
+  <div><h4>Contact</h4><p class="ft">📧 support@grassplatform.com<br/>📞 +91 40 1234 5678<br/>🏢 Green Square, Banjara Hills<br/>&nbsp;&nbsp;&nbsp;&nbsp; Hyderabad — 500034, TG<br/>⏰ Mon–Fri · 9am–6pm IST<br/>🛎️ Online Support: 24/7</p></div>
+  <div><h4>Newsletter</h4><p class="ft" style="margin-bottom:12px;">Deals, tips and loan alerts in your inbox.</p><input type="email" class="nl-i" id="nl-email" placeholder="your@email.com"/><button class="b-nl" onclick="subNL()">Subscribe →</button></div>
+ </div>
+ <div class="foot-bot">© 2024 Grass Platform Pvt. Ltd. All rights reserved. &nbsp;|&nbsp; 🌿 Designed for a Greener Tomorrow &nbsp;|&nbsp; Made with ❤️ in Hyderabad</div>
+</footer>
+
+<div id="cookie"><span>🍪 We use cookies to improve your experience. <a href="#" onclick="return false;">Learn more</a></span><button class="b-ck" onclick="document.getElementById('cookie').style.display='none'">Accept</button></div>
+
+<button id="chat-btn" onclick="toggleChat()"><i class="fas fa-comments"></i> Chat with us</button>
+<div id="chatbot">
+ <div class="chh"><div class="chav">🤖</div>Grass Assistant<button class="ch-x" onclick="toggleChat()"><i class="fas fa-times"></i></button></div>
+ <div id="cmsg">
+  <div class="msg bot">👋 Welcome to Grass Platform! How can I help?</div>
+  <div class="msg bot">I assist with: selling scrap, loans, land listings, and marketplace queries.</div>
+ </div>
+ <div class="chin"><input type="text" id="ch-text" placeholder="Type a message…" onkeypress="if(event.key==='Enter')sendChat()"/><button onclick="sendChat()">Send</button></div>
+</div>
+
+ <script src="script.js"></script>
+</body>
+</html>
