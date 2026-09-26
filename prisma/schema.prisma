@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String     @id @default(cuid())
+  email      String     @unique
+  name       String
+  password   String
+  phone      String?
+  company    String?
+  avatar     String?
+  role       String     @default("user")
+  country    String     @default("IN")
+  currency   String     @default("INR")
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  listings   Listing[]
+  industries Industry[]
+  lands      Land[]
+  loans      Loan[]
+}
+
+model Listing {
+  id        String   @id @default(cuid())
+  title     String
+  type      String   // SELL or BUY
+  category  String   // Metal, Plastic, Paper, E-Waste
+  price     Float
+  unit      String   // MT, Kg
+  qty       Float
+  location  String
+  image     String?
+  sellerId  String
+  seller    User     @relation(fields: [sellerId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Industry {
+  id        String   @id @default(cuid())
+  company   String
+  type      String   // Recycling, Manufacturing, Trading, E-Waste
+  gst       String
+  status    String   @default("Pending") // Approved, Pending, Under Review, Rejected
+  image     String?
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Land {
+  id        String   @id @default(cuid())
+  area      String
+  size      Float    // sq ft
+  usage     String   // Scrap Yard, Warehouse, Open Plot, Processing
+  rent      Float    // monthly rent
+  status    String   @default("Pending") // Active, Pending, Leased
+  image     String?
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Loan {
+  id          String   @id @default(cuid())
+  amount      Float
+  tenure      String   // 12 months, 24 months, etc.
+  status      String   @default("Under Review") // Disbursed, Approved, Under Review, Rejected
+  date        String
+  applicantId String
+  applicant   User     @relation(fields: [applicantId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id           String   @id @default(cuid())
+  fromName     String
+  fromEmail    String
+  toEmail      String
+  listingId    String?
+  listingTitle String?
+  text         String
+  read         Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
